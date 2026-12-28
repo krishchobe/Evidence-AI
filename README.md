@@ -1,10 +1,14 @@
-# 🛡️ EvidenceGuard AI — Evidence-Grounded AI System
+<div align =center>
  
-**Building AI systems that don't just generate answers, but can support them with relevant evidence.**
+ <h1> 🛡️ Evidence AI — Evidence-Grounded AI System </h1>
+ 
+<h2> Building AI systems that don't just generate answers, but can support them with relevant evidence. </h2>
  
 ![Status](https://img.shields.io/badge/status-Work%20in%20Progress-yellow)
  
 > 🚧 **Project Status:** Version 1 is a working prototype. Version 2 is under active development. Workflows, architecture and evaluation results will be updated as the project progresses.
+
+ </div>
  
 ---
  
