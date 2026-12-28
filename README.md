@@ -97,7 +97,7 @@ flowchart TD
  
 ## 🧪 Current Development
  
-**Version 1 (available):** [`workflow.json`](workflow.json)
+**Version 1 (available):** [`workflow.json`](https://github.com/krishchobe/Evidence-AI/blob/d72b5d1ef464e3ddf802e01b28671034be49e018/workflows/workflow.json)
  
 To run it, import the file into n8n, fill in your Pinecone host and API keys in the **Config** node, publish it, and paste the Production URL into the website settings. The Pinecone index must be a classic dense index with dimension **3072** and metric **cosine**.
 
