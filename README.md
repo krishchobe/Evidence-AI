@@ -138,7 +138,7 @@ This repository is an ongoing independent project. Accuracy has not yet been mea
 ## 📘 Documentation
 
 A full case study with product requirements, architecture, test plan, risks and roadmap:
-👉 [`EvidenceAI-Case-study-PRD`]()
+👉 [`EvidenceAI-Case-study-PRD`](https://github.com/krishchobe/Evidence-AI/blob/bf4f92c24749dd960fd7c003fd4345653fac55e2/documents/EvidenceAI_Case_Study_PRD.pdf)
 
 ---
 
