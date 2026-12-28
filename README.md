@@ -28,6 +28,9 @@ It also recognises when the paper does not provide enough evidence, and suggests
 The goal is to move beyond plausible answers towards answers that are **grounded in verifiable supporting evidence.**
  
 🌐 **Website:** [evidence-ai-system.lovable.app](https://evidence-ai-system.lovable.app) (connect your own n8n webhook to use it)
+![agent]()
+
+![agent](https://github.com/krishchobe/Evidence-AI/blob/4f073f740c321c1b8bf770c0de534e86d1edf369/screenshots/version-1/v1-complete-agent.png)
  
 ## ❗ Problem Statement
  
