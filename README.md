@@ -1,117 +1,117 @@
-# 🛡️ EvidenceAI — Evidence-Grounded AI System
-
+# 🛡️ EvidenceGuard AI — Evidence-Grounded AI System
+ 
 **Building AI systems that don't just generate answers, but can support them with relevant evidence.**
-
-<badge>Work in Progress</badge>
-
-> 🚧 **Project Status:** Under active development. Workflows, architecture, implementation details and evaluation results will be updated as the project progresses.
-
+ 
+![Status](https://img.shields.io/badge/status-Work%20in%20Progress-yellow)
+ 
+> 🚧 **Project Status:** Version 1 is a working prototype. Version 2 is under active development. Workflows, architecture and evaluation results will be updated as the project progresses.
+ 
 ---
-
+ 
 ## 📑 Table of Contents
-
+ 
 1. [Overview](#-overview)
 2. [Problem Statement](#-problem-statement)
 3. [What We're Building](#-what-were-building)
-4. [How It Works](#-how-it-works)
+4. [How It Works](#️-how-it-works)
 5. [Current Development](#-current-development)
-6. [Roadmap](#-roadmap)
-
+6. [Roadmap](#️-roadmap)
+ 
 ---
-
+ 
 ## 🔍 Overview
-
-EvidenceAI is an experimental AI project focused on improving the reliability and trustworthiness of AI-generated answers through evidence-based retrieval and verification.
-
-The project explores how an AI system can identify relevant information, connect its responses to supporting evidence, and recognise when the available information is insufficient to produce a reliable answer.
-
-The goal is to move beyond simply generating plausible responses towards generating answers that are **grounded in verifiable supporting evidence.**
-
+ 
+EvidenceGuard AI is a project focused on checking claims against real evidence. A user uploads a research paper, types a claim and receives a verdict supported by quotes from that paper.
+ 
+It also recognises when the paper does not provide enough evidence, and suggests an experiment to test the claim.
+ 
+The goal is to move beyond plausible answers towards answers that are **grounded in verifiable supporting evidence.**
+ 
+🌐 **Website:** [evidence-ai-system.lovable.app](https://evidence-ai-system.lovable.app) (connect your own n8n webhook to use it)
+ 
 ## ❗ Problem Statement
-
-Large Language Models can generate fluent and convincing responses, but those responses are not always factually accurate or supported by the information they retrieve.
-
-Even when a RAG system retrieves relevant documents, it does not necessarily guarantee that the generated answer is fully supported by those documents.
-
+ 
+Large Language Models can generate fluent and convincing responses, but those responses are not always accurate or supported by the source.
+ 
+Even when a RAG system retrieves relevant text, that does not guarantee the answer is supported by it.
+ 
 Some key challenges include:
-
+ 
 - **Hallucinations:** AI systems may generate information that is incorrect or unsupported.
-- **Retrieval relevance:** Retrieved information may not directly answer the user's question.
-- **Evidence alignment:** Generated claims may not accurately reflect the retrieved content.
-- **Insufficient evidence:** Systems may produce confident answers even when the available information is incomplete.
-- **Reliability:** It can be difficult to determine whether an AI-generated response can actually be trusted.
-
-**The central question behind EvidenceAI is:**
-
-*How can an AI system determine whether the evidence it retrieves genuinely supports the claims it generates?*
-
+- **Retrieval relevance:** Retrieved text may discuss the topic without settling the question.
+- **Evidence alignment:** An answer may claim more than the evidence shows.
+- **Insufficient evidence:** Systems may answer confidently when information is incomplete.
+- **Reliability:** It can be difficult to tell whether a response can be trusted.
+ 
+**The central question behind EvidenceGuard AI is:**
+ 
+*Does the evidence an AI system retrieves genuinely support the claim?*
+ 
 ## 💡 What We're Building
-
-EvidenceAI aims to explore an evidence-grounded workflow that connects information retrieval with answer generation and verification.
-
-The project is being developed around three key components:
-
-1. **Evidence Retrieval:** Retrieve relevant information from available knowledge sources to support a query.
-2. **Research Retrieval:** Explore more structured retrieval approaches to identify useful information and supporting context from research-oriented sources.
-3. **Claim Verification:** Examine generated claims against retrieved evidence to identify unsupported or insufficiently supported statements.
-
-Together, these components aim to make AI-generated responses more transparent, evidence-backed and reliable.
-
+ 
+The project is built around three key components:
+ 
+1. **Evidence Retrieval:** Find the passages in a paper that are closest to a claim.
+2. **Claim Verification:** Judge the claim against those passages and check that each quote really appears in them.
+3. **Experiment Planning:** Suggest how the claim could be tested, considering budget, time and equipment.
+ 
 ## ⚙️ How It Works
-
-The intended workflow follows a basic process:
-
-1. **User Query:** The user submits a question or information request.
-2. **Information Retrieval:** The system searches relevant knowledge sources for supporting information.
-3. **Evidence Extraction:** Relevant passages and contextual information are identified.
-4. **Answer Generation:** The AI generates a response using the retrieved evidence.
-5. **Claim Verification:** Generated claims are examined against the available evidence.
-6. **Evidence Assessment:** The system explores how to handle unsupported claims or situations where sufficient evidence is unavailable.
-
-### Conceptual Workflow
-
+ 
+Version 1 follows this process:
+ 
+1. **Upload:** The user uploads a text-based research paper.
+2. **Indexing:** The text is split into passages, embedded with Gemini and stored in Pinecone.
+3. **Claim:** The user enters a claim and optional constraints.
+4. **Retrieval:** The eight closest passages are retrieved.
+5. **Analysis:** Gemini returns a verdict, evidence, a suggested experiment and a feasibility view.
+6. **Quote Check:** Quotes not found in the passages are removed.
+ 
+### Workflow
+ 
 ```mermaid
 flowchart TD
-    A["User Query"] --> B["Information Retrieval"]
-    B --> C["Evidence Extraction"]
-    C --> D["Evidence-Grounded Answer Generation"]
-    D --> E["Claim Verification"]
-    E --> F{"Sufficient Evidence?"}
-    F -->|Yes| G["Evidence-Backed Response"]
-    F -->|No| H["Flag Unsupported Claims / Insufficient Evidence"]
+    A["Upload Research Paper"] --> B["Split and Embed"]
+    B --> C[("Pinecone")]
+    D["Enter a Claim"] --> E["Retrieve Passages"]
+    C --> E
+    E --> F["Analyse Claim"]
+    F --> G["Check Quotes"]
+    G --> H{"Supported by a real quote?"}
+    H -->|Yes| I["Evidence-Backed Verdict"]
+    H -->|No| J["Not Enough Evidence"]
 ```
-
-*This diagram represents the intended direction of the project and may change as development progresses.*
-
+ 
+*Verdicts can be Supported, Partially Supported, Contradicted or Not Enough Evidence.*
+ 
 ## 🧪 Current Development
-
-EvidenceAI is currently under active development.
-
-Current areas of exploration include:
-
-- Designing modular workflows for evidence retrieval and verification.
-- Exploring retrieval strategies and evidence selection.
-- Investigating how generated claims can be checked against supporting sources.
-- Exploring how the system should respond when evidence is missing, incomplete or insufficient.
-- Developing an evaluation approach to assess retrieval relevance and answer reliability.
-
-Implementation details, workflow screenshots, architecture and evaluation results will be added as these components mature.
-
+ 
+**Version 1 (available):** [`workflow.json`](workflow.json)
+ 
+To run it, import the file into n8n, fill in your Pinecone host and API keys in the **Config** node, publish it, and paste the Production URL into the website settings. The Pinecone index must be a classic dense index with dimension **3072** and metric **cosine**.
+ 
+**Version 2 (in development):** built and tested with stand-in services; testing with real services is still to be done.
+ 
+- Splitting a claim into separate statements.
+- Searching for evidence that disagrees.
+- Re-ranking passages and adding surrounding text.
+- A second model review of every quote.
+- Richer experiment plans.
+ 
 ## 🛣️ Roadmap
-
-- [ ] Develop and refine evidence retrieval workflows.
-- [ ] Build research-oriented retrieval capabilities.
-- [ ] Implement claim verification workflows.
-- [ ] Improve evidence-to-claim alignment.
-- [ ] Explore handling of insufficient or conflicting evidence.
+ 
+- [x] Upload a paper and check a claim (Version 1).
+- [x] Show quotes with page numbers.
+- [ ] Validate Version 2 on real papers.
 - [ ] Establish evaluation metrics and test cases.
-- [ ] Test and document system reliability.
-- [ ] Publish updated architecture and workflow demonstrations.
-
+- [ ] Support scanned pages, tables and figures.
+- [ ] Add hybrid (keyword and semantic) search.
+- [ ] Publish updated architecture and workflow screenshots.
+ 
 ---
-
+ 
 ## 🚧 Work in Progress
-
-This repository is an ongoing independent project. The current documentation provides an overview of the problem, objectives and intended system design.
-
+ 
+This repository is an ongoing independent project. Accuracy has not yet been measured, and AI results need human review.
+ 
 **Everything is under development and will be updated as the project evolves.**
+ 
