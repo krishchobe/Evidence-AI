@@ -124,4 +124,46 @@ To run it, import the file into n8n, fill in your Pinecone host and API keys in 
 This repository is an ongoing independent project. Accuracy has not yet been measured, and AI results need human review.
  
 **Everything is under development and will be updated as the project evolves.**
+
+## 🔐 Security and Privacy
+
+- **No API keys are stored in this repository.** The workflow files contain no credentials. You connect your own in n8n.
+- **Gmail tools can send email.** The agent can send messages from your account. Keep the system-prompt rules, review the recipient settings, and test with your own addresses first.
+- **Prompt injection:** customer messages are treated as untrusted text and the agent is told not to follow instructions inside them. Keep testing this.
+- **Personal data:** customer emails and names are processed by the connected services. Review each provider's data policy before using real customer data.
+- **Before committing your own exports,** remove credential IDs, folder and file IDs, email addresses and webhook IDs.
+
+---
+
+## 📘 Documentation
+
+A full case study with product requirements, architecture, test plan, risks and roadmap:
+👉 [`EvidenceAI-Case-study-PRD`]()
+
+---
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome.
+
+1. Fork the repository and create a branch: `git checkout -b feature/my-improvement`
+2. Make your change and test it in n8n.
+3. **Sanitize any workflow JSON** before committing (no credentials, IDs or personal data).
+4. Open a pull request describing what changed and why.
+
+---
+
+
+## 👤 Author
+
+**Krish Chobe**
+🔗 [LinkedIn](https://www.linkedin.com/in/krish-chobe-761361368/)  · ✉️ krishchobe@gmail.com
+
+If this project helped you, please ⭐ the repository.
+
+---
+
+## 🙏 Acknowledgements
+
+[n8n](https://n8n.io), [Google Gemini](https://ai.google.dev), [Pinecone](https://www.pinecone.io), and the open-source community behind LangChain-style RAG tooling.
  
