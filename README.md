@@ -26,6 +26,8 @@ EvidenceGuard AI is a project focused on checking claims against real evidence. 
 It also recognises when the paper does not provide enough evidence, and suggests an experiment to test the claim.
  
 The goal is to move beyond plausible answers towards answers that are **grounded in verifiable supporting evidence.**
+
+View Demo : ![demo-vedio-link](https://github.com/krishchobe/Evidence-AI/blob/50953cf0abb64a2e778cb822a51bdd0b3f1390aa/screenshots/version-1/EvidenceAI.mp4)
  
 🌐 **Website:** [evidence-ai-system.lovable.app](https://evidence-ai-system.lovable.app) (connect your own n8n webhook to use it)
 
