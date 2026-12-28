@@ -1,117 +1,141 @@
-# 🛡️ EvidenceGuard AI — Evidence-Grounded AI System
- 
-**Building AI systems that don't just generate answers, but can support them with relevant evidence.**
- 
-![Status](https://img.shields.io/badge/status-Work%20in%20Progress-yellow)
- 
-> 🚧 **Project Status:** Version 1 is a working prototype. Version 2 is under active development. Workflows, architecture and evaluation results will be updated as the project progresses.
- 
----
- 
-## 📑 Table of Contents
- 
-1. [Overview](#-overview)
-2. [Problem Statement](#-problem-statement)
-3. [What We're Building](#-what-were-building)
-4. [How It Works](#️-how-it-works)
-5. [Current Development](#-current-development)
-6. [Roadmap](#️-roadmap)
- 
----
- 
-## 🔍 Overview
- 
-EvidenceGuard AI is a project focused on checking claims against real evidence. A user uploads a research paper, types a claim and receives a verdict supported by quotes from that paper.
- 
-It also recognises when the paper does not provide enough evidence, and suggests an experiment to test the claim.
- 
-The goal is to move beyond plausible answers towards answers that are **grounded in verifiable supporting evidence.**
- 
-🌐 **Website:** [evidence-ai-system.lovable.app](https://evidence-ai-system.lovable.app) (connect your own n8n webhook to use it)
- 
-## ❗ Problem Statement
- 
-Large Language Models can generate fluent and convincing responses, but those responses are not always accurate or supported by the source.
- 
-Even when a RAG system retrieves relevant text, that does not guarantee the answer is supported by it.
- 
-Some key challenges include:
- 
-- **Hallucinations:** AI systems may generate information that is incorrect or unsupported.
-- **Retrieval relevance:** Retrieved text may discuss the topic without settling the question.
-- **Evidence alignment:** An answer may claim more than the evidence shows.
-- **Insufficient evidence:** Systems may answer confidently when information is incomplete.
-- **Reliability:** It can be difficult to tell whether a response can be trusted.
- 
-**The central question behind EvidenceGuard AI is:**
- 
-*Does the evidence an AI system retrieves genuinely support the claim?*
- 
-## 💡 What We're Building
- 
-The project is built around three key components:
- 
-1. **Evidence Retrieval:** Find the passages in a paper that are closest to a claim.
-2. **Claim Verification:** Judge the claim against those passages and check that each quote really appears in them.
-3. **Experiment Planning:** Suggest how the claim could be tested, considering budget, time and equipment.
- 
-## ⚙️ How It Works
- 
-Version 1 follows this process:
- 
-1. **Upload:** The user uploads a text-based research paper.
-2. **Indexing:** The text is split into passages, embedded with Gemini and stored in Pinecone.
-3. **Claim:** The user enters a claim and optional constraints.
-4. **Retrieval:** The eight closest passages are retrieved.
-5. **Analysis:** Gemini returns a verdict, evidence, a suggested experiment and a feasibility view.
-6. **Quote Check:** Quotes not found in the passages are removed.
- 
-### Workflow
- 
+# Evidence AI — Research Evidence Verification
+
+**An evidence-grounded research assistant that checks a scientific claim against an uploaded paper, surfaces traceable passages, and suggests a possible experiment.**
+
+[![Project status](https://img.shields.io/badge/status-V1%20prototype-blue)](#project-status)
+[![Workflow](https://img.shields.io/badge/orchestration-n8n-orange)](https://n8n.io/)
+[![LLM](https://img.shields.io/badge/LLM-Google%20Gemini-4285F4)](https://ai.google.dev/)
+[![Vector database](https://img.shields.io/badge/vector%20database-Pinecone-7B61FF)](https://www.pinecone.io/)
+
+> **Project status:** Version 1 is a working prototype. Version 2 has been built and tested with stand-in services; real-service validation and formal evaluation remain outstanding. This project is not a substitute for expert scientific review.
+
+## The problem
+
+Research claims can take time to verify. Readers must search long papers, locate relevant passages, and decide whether those passages actually support the claim. General-purpose AI tools can produce confident explanations without reliably showing whether the source supports them.
+
+A basic PDF chatbot is not enough: a passage can discuss the same topic without supporting the claim, and a generated quotation may not exist in the source.
+
+**The central question:** does the evidence retrieved from a paper genuinely support the claim being checked?
+
+## Demo
+
+The demo video and original application screenshots are supplied as project assets, but have not yet been transferred into this repository. They will be linked here once the binary assets are committed. The case-study PDF is intended to live at `docs/EvidenceAI_Case_Study_PRD.pdf`.
+
+## What Evidence AI does
+
+1. Accepts a research-paper PDF through a simple web interface.
+2. Extracts and chunks the paper text.
+3. Creates embeddings and stores passages with metadata in Pinecone.
+4. Retrieves relevant passages for a user-submitted scientific claim.
+5. Generates a structured assessment with one of four verdicts:
+   - **Supported**
+   - **Partially Supported**
+   - **Contradicted**
+   - **Not Enough Evidence**
+6. Displays evidence quotes and page information, with access to the full passage.
+7. Suggests an experiment and notes practical feasibility considerations.
+
+## Version 1 workflow
+
+The current V1 path is:
+
 ```mermaid
 flowchart TD
-    A["Upload Research Paper"] --> B["Split and Embed"]
-    B --> C[("Pinecone")]
-    D["Enter a Claim"] --> E["Retrieve Passages"]
-    C --> E
-    E --> F["Analyse Claim"]
-    F --> G["Check Quotes"]
-    G --> H{"Supported by a real quote?"}
-    H -->|Yes| I["Evidence-Backed Verdict"]
-    H -->|No| J["Not Enough Evidence"]
+    A[Website: upload PDF] --> B[n8n webhook and request validation]
+    B --> C[Extract PDF text]
+    C --> D[Clean and split into passages]
+    D --> E[Gemini embeddings]
+    E --> F[(Pinecone vector index)]
+    G[Website: submit claim] --> H[Embed claim]
+    H --> I[Retrieve top 8 passages]
+    F --> I
+    I --> J[Gemini structured analysis]
+    J --> K[Code-based quote presence check]
+    K --> L[Return verdict, evidence and experiment]
+    L --> M[Website results]
 ```
- 
-*Verdicts can be Supported, Partially Supported, Contradicted or Not Enough Evidence.*
- 
-## 🧪 Current Development
- 
-**Version 1 (available):** [`workflow.json`](workflow.json)
- 
-To run it, import the file into n8n, fill in your Pinecone host and API keys in the **Config** node, publish it, and paste the Production URL into the website settings. The Pinecone index must be a classic dense index with dimension **3072** and metric **cosine**.
- 
-**Version 2 (in development):** built and tested with stand-in services; testing with real services is still to be done.
- 
-- Splitting a claim into separate statements.
-- Searching for evidence that disagrees.
-- Re-ranking passages and adding surrounding text.
-- A second model review of every quote.
-- Richer experiment plans.
- 
-## 🛣️ Roadmap
- 
-- [x] Upload a paper and check a claim (Version 1).
-- [x] Show quotes with page numbers.
-- [ ] Validate Version 2 on real papers.
-- [ ] Establish evaluation metrics and test cases.
-- [ ] Support scanned pages, tables and figures.
-- [ ] Add hybrid (keyword and semantic) search.
-- [ ] Publish updated architecture and workflow screenshots.
- 
+
+### Technical components
+
+| Component | Role |
+|---|---|
+| Lovable | User-facing paper upload and claim-checking interface |
+| n8n | Webhook, routing, ingestion, retrieval and response orchestration |
+| Google Gemini API | Text embeddings and structured claim analysis |
+| Pinecone | Vector storage and semantic passage retrieval |
+| JavaScript | Text processing, request validation and quote-presence checks |
+
+### Important implementation detail
+
+V1 checks whether model-generated quotations appear in retrieved passages. This is a useful traceability safeguard, but **quote presence alone does not prove that a passage logically entails a claim or that the claim is scientifically true**. The verdict therefore remains an AI-assisted assessment requiring human review.
+
+## Version 2 direction
+
+Version 2 is intended to improve the quality of verification by adding:
+
+- Claim decomposition into smaller statements.
+- Retrieval for both supporting and opposing evidence.
+- Passage re-ranking and surrounding-context expansion.
+- A second model review of evidence quotations.
+- More explicit unresolved-claim reporting and richer experiment planning.
+
+The V2 workflow has been built and tested with stand-in services. Validation against real services and a representative paper set is still required.
+
+## Repository structure
+
+```text
+Evidence-AI/
+├── README.md
+├── docs/
+│   └── README.md
+├── assets/
+│   ├── demo/
+│   └── screenshots/
+│       └── v1/
+└── workflows/
+    └── v1/
+```
+
+The asset and workflow directories are reserved for the original demo, screenshots, and sanitised n8n export. They are not populated yet; no placeholder or unverified workflow export is presented as a working download.
+
+## Running the prototype
+
+The original V1 n8n workflow export is not currently included in this repository. Once a sanitised export is added, the intended setup is:
+
+1. Import the workflow into n8n.
+2. Configure Gemini and Pinecone credentials using n8n Credentials (not hard-coded keys).
+3. Configure a Pinecone dense index compatible with the embedding dimension used by the workflow.
+4. Activate the workflow and copy its production webhook URL.
+5. Configure the website to call that webhook.
+6. Upload a text-based research PDF and submit a claim for assessment.
+
+Do not commit API keys, access tokens, private paper collections, or credential-bearing workflow exports.
+
+## Current limitations
+
+- No formal accuracy benchmark has been established.
+- Testing so far has used a limited sample-paper set.
+- Scanned PDFs, tables and figures are not reliably handled.
+- Semantic entailment is not independently proven by the quote-presence check.
+- Retrieval quality, counter-evidence coverage and model consistency need systematic evaluation.
+- Suggested experiments are AI-generated ideas and require expert review.
+
+## Roadmap
+
+- [x] Upload a paper and check a claim (V1 prototype).
+- [x] Display evidence quotes and page information.
+- [x] Check that generated quotes occur in retrieved passages.
+- [ ] Add sanitised, reproducible n8n workflow exports.
+- [ ] Validate V2 with real Gemini and Pinecone services.
+- [ ] Build a labelled evaluation set and report retrieval/verdict metrics.
+- [ ] Improve scanned-PDF, table and figure support.
+- [ ] Evaluate semantic entailment and contradiction handling.
+
+## Author
+
+**Krish Chobe**  
+Independent project — AI automation, retrieval-augmented generation and research tooling.
+
 ---
- 
-## 🚧 Work in Progress
- 
-This repository is an ongoing independent project. Accuracy has not yet been measured, and AI results need human review.
- 
-**Everything is under development and will be updated as the project evolves.**
- 
+
+*Evidence AI is an evolving prototype. Its outputs should be treated as research assistance, not authoritative scientific conclusions.*
