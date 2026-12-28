@@ -128,9 +128,7 @@ This repository is an ongoing independent project. Accuracy has not yet been mea
 ## 🔐 Security and Privacy
 
 - **No API keys are stored in this repository.** The workflow files contain no credentials. You connect your own in n8n.
-- **Gmail tools can send email.** The agent can send messages from your account. Keep the system-prompt rules, review the recipient settings, and test with your own addresses first.
 - **Prompt injection:** customer messages are treated as untrusted text and the agent is told not to follow instructions inside them. Keep testing this.
-- **Personal data:** customer emails and names are processed by the connected services. Review each provider's data policy before using real customer data.
 - **Before committing your own exports,** remove credential IDs, folder and file IDs, email addresses and webhook IDs.
 
 ---
