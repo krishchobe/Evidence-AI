@@ -69,6 +69,8 @@ Version 1 follows this process:
 4. **Retrieval:** The eight closest passages are retrieved.
 5. **Analysis:** Gemini returns a verdict, evidence, a suggested experiment and a feasibility view.
 6. **Quote Check:** Quotes not found in the passages are removed.
+
+![architecture](https://github.com/krishchobe/Evidence-AI/blob/2368dbd90a11351c6a97801d6709160ecec56fd3/architecture/Version-1-Architecture.png)
  
 ### Workflow
  
